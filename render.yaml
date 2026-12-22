@@ -1,0 +1,20 @@
+# Blueprint สำหรับ Render.com (Deploy ด้วย Docker)
+services:
+  - type: web
+    name: repair-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /login.php
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: repair-images
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_COOKIE_SECURE
+        value: "true"

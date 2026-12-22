@@ -1,0 +1,13 @@
+# ใช้ทดสอบในเครื่องด้วย Docker:  docker compose up --build
+# ต้องมีไฟล์ .env (คัดลอกจาก .env.example) ที่ตั้งค่า DATABASE_URL ของ Supabase แล้ว
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    volumes:
+      - uploads:/var/www/html/uploads
+volumes:
+  uploads:
